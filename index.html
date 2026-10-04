@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>컴활 1급 필기 퀴즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <p class="brand">컴퓨터활용능력 1급</p>
+        <h1>필기 객관식 퀴즈</h1>
+      </header>
+
+      <main>
+        <section id="start-screen" class="card">
+          <p class="lead">
+            한 회차는 과목당 10문항, 총 30문항입니다. 시작할 때마다 문제은행에서
+            무작위로 뽑습니다. 보기를 누르면 바로 채점되고 해설을 본 뒤 다음으로
+            넘어갑니다.
+          </p>
+          <ul class="info-list">
+            <li>실제 시험: 60문항 · 과목당 20문항</li>
+            <li>합격: 과목당 40점 이상, 평균 60점 이상</li>
+            <li>
+              이 앱 회차: 과목당 10문항 · 총 30문항 · 문제은행
+              <span id="bank-count">-</span>문항
+            </li>
+          </ul>
+          <button type="button" id="start-btn" class="btn btn-primary">
+            새 회차 시작
+          </button>
+          <section id="history-panel" class="history-panel hidden">
+            <h2 class="panel-title">누적 정답률</h2>
+            <p id="history-summary" class="muted"></p>
+            <div id="history-subjects"></div>
+            <h3 class="panel-subtitle">단원별 (약한 순)</h3>
+            <div id="history-parts"></div>
+          </section>
+        </section>
+
+        <section id="quiz-screen" class="hidden" aria-live="polite">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="progress-text">1 / 30</span>
+              <span id="score-live">맞힌 수 0</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <article class="card question-card">
+            <p class="badge-row">
+              <span id="subject-badge" class="badge"></span>
+              <span id="part-badge" class="badge badge-soft"></span>
+            </p>
+            <h2 id="question-text" class="question"></h2>
+            <div id="choices" class="choices" role="group" aria-label="보기"></div>
+            <div id="feedback" class="feedback hidden">
+              <p id="result-label" class="result-label"></p>
+              <p id="explanation" class="explanation"></p>
+              <button type="button" id="next-btn" class="btn btn-primary">
+                다음
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <section id="result-screen" class="card hidden">
+          <p class="result-kicker">이번 회차</p>
+          <h2 id="final-title" class="final-title">수고했어요!</h2>
+          <p id="final-score" class="final-score"></p>
+          <p id="final-detail" class="final-detail"></p>
+          <h3 class="panel-subtitle">과목별 정답률</h3>
+          <div id="session-subjects"></div>
+          <h3 class="panel-subtitle">이번 회차 단원별</h3>
+          <div id="session-parts"></div>
+          <button type="button" id="retry-btn" class="btn btn-primary">
+            다른 문제로 다시 풀기
+          </button>
+          <button type="button" id="home-btn" class="btn btn-ghost">
+            처음으로
+          </button>
+        </section>
+
+        <section id="error-screen" class="card hidden">
+          <h2>문제를 불러오지 못했어요</h2>
+          <p id="error-message" class="lead"></p>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
