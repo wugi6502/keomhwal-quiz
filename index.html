@@ -18,6 +18,16 @@
 
       <main>
         <section id="start-screen" class="card">
+          <button
+            type="button"
+            id="mock-resume-btn"
+            class="btn btn-warn hidden"
+          >
+            진행 중인 모의고사 이어서 풀기
+          </button>
+          <p id="mock-resume-meta" class="muted resume-meta hidden"></p>
+
+          <h2 class="panel-title first">연습 회차</h2>
           <p class="lead">
             한 회차는 과목당 10문항, 총 30문항입니다. 시작할 때마다 문제은행에서
             무작위로 뽑습니다. 보기를 누르면 바로 채점되고 해설을 본 뒤 다음으로
@@ -34,6 +44,32 @@
           <button type="button" id="start-btn" class="btn btn-primary">
             새 회차 시작
           </button>
+
+          <h2 class="panel-title">실전 모의고사</h2>
+          <p class="lead">
+            실제 시험처럼 과목당 20문항, 총 60문항을 60분 안에 풉니다. 풀이
+            중에는 정답을 보여 주지 않고, 제출하거나 시간이 끝나면 한꺼번에
+            채점합니다.
+          </p>
+          <button type="button" id="mock-start-btn" class="btn btn-primary">
+            모의고사 시작 (60문항 · 60분)
+          </button>
+          <div id="mock-history-wrap" class="hidden">
+            <h3 class="panel-subtitle">최근 모의고사</h3>
+            <ul id="mock-history" class="mock-history"></ul>
+          </div>
+
+          <section id="wrong-panel" class="wrong-panel">
+            <h2 class="panel-title">오답 노트</h2>
+            <p id="wrong-summary" class="muted"></p>
+            <button type="button" id="wrong-start-btn" class="btn btn-primary">
+              오답만 다시 풀기
+            </button>
+            <button type="button" id="wrong-list-btn" class="btn btn-ghost">
+              오답 목록 보기
+            </button>
+          </section>
+
           <section id="history-panel" class="history-panel hidden">
             <h2 class="panel-title">누적 정답률</h2>
             <p id="history-summary" class="muted"></p>
@@ -56,6 +92,9 @@
 
           <article class="card question-card">
             <p class="badge-row">
+              <span id="mode-badge" class="badge badge-wrong hidden"
+                >오답 노트</span
+              >
               <span id="subject-badge" class="badge"></span>
               <span id="part-badge" class="badge badge-soft"></span>
             </p>
@@ -69,10 +108,13 @@
               </button>
             </div>
           </article>
+          <button type="button" id="quiz-quit-btn" class="btn btn-ghost">
+            그만두고 처음으로
+          </button>
         </section>
 
         <section id="result-screen" class="card hidden">
-          <p class="result-kicker">이번 회차</p>
+          <p id="result-kicker" class="result-kicker">이번 회차</p>
           <h2 id="final-title" class="final-title">수고했어요!</h2>
           <p id="final-score" class="final-score"></p>
           <p id="final-detail" class="final-detail"></p>
@@ -84,6 +126,81 @@
             다른 문제로 다시 풀기
           </button>
           <button type="button" id="home-btn" class="btn btn-ghost">
+            처음으로
+          </button>
+        </section>
+
+        <section id="mock-screen" class="hidden" aria-live="polite">
+          <div class="mock-top">
+            <span id="mock-timer" class="timer">60:00</span>
+            <span id="mock-answered" class="mock-answered">0 / 60 답함</span>
+          </div>
+          <div class="progress-bar mock-bar" aria-hidden="true">
+            <div id="mock-progress-fill" class="progress-fill"></div>
+          </div>
+
+          <article class="card question-card">
+            <p class="badge-row">
+              <span id="mock-number" class="badge badge-dark"></span>
+              <span id="mock-subject-badge" class="badge"></span>
+              <span id="mock-part-badge" class="badge badge-soft"></span>
+            </p>
+            <h2 id="mock-question-text" class="question"></h2>
+            <div
+              id="mock-choices"
+              class="choices"
+              role="group"
+              aria-label="보기"
+            ></div>
+            <div class="mock-nav">
+              <button type="button" id="mock-prev-btn" class="btn btn-ghost">
+                이전
+              </button>
+              <button type="button" id="mock-next-btn" class="btn btn-primary">
+                다음
+              </button>
+            </div>
+          </article>
+
+          <details class="card grid-card" id="mock-grid-wrap">
+            <summary>문항표 (눌러서 이동)</summary>
+            <div id="mock-grid" class="mock-grid"></div>
+          </details>
+
+          <button type="button" id="mock-submit-btn" class="btn btn-primary">
+            제출하고 채점하기
+          </button>
+          <button type="button" id="mock-quit-btn" class="btn btn-ghost">
+            그만두기
+          </button>
+        </section>
+
+        <section id="mock-result-screen" class="card hidden">
+          <p class="result-kicker">실전 모의고사 결과</p>
+          <h2 id="mock-final-title" class="final-title"></h2>
+          <p id="mock-final-score" class="final-score"></p>
+          <p id="mock-final-detail" class="final-detail"></p>
+          <div id="mock-subject-scores"></div>
+          <h3 class="panel-subtitle">틀린 문항과 해설</h3>
+          <p id="mock-wrong-note" class="muted"></p>
+          <div id="mock-wrong-list" class="review-list"></div>
+          <button type="button" id="mock-again-btn" class="btn btn-primary">
+            새 모의고사 보기
+          </button>
+          <button type="button" id="mock-home-btn" class="btn btn-ghost">
+            처음으로
+          </button>
+        </section>
+
+        <section id="wrong-list-screen" class="card hidden">
+          <p class="result-kicker">오답 노트</p>
+          <h2 class="final-title">틀린 문제 모아 보기</h2>
+          <p id="wrong-list-summary" class="muted"></p>
+          <div id="wrong-list" class="review-list"></div>
+          <button type="button" id="wrong-list-start-btn" class="btn btn-primary">
+            오답만 다시 풀기
+          </button>
+          <button type="button" id="wrong-list-home-btn" class="btn btn-ghost">
             처음으로
           </button>
         </section>
